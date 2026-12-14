@@ -13,6 +13,9 @@ import {
 	amet,
 	brooksideForestOne,
 	oakRise,
+	zephyrOneBed,
+	zephyrTwoBed,
+	zephyrThreeBed,
 } from "@/utils/listings";
 
 // Type-safe helper function
@@ -52,6 +55,9 @@ export async function generateMetadata({
 		...amet,
 		...brooksideForestOne,
 		...oakRise,
+		...zephyrOneBed,
+		...zephyrTwoBed,
+		...zephyrThreeBed,
 	];
 
 	const property = allProperties.find((item) => item.id === id);
@@ -140,6 +146,9 @@ export async function generateStaticParams() {
 		...amet,
 		...brooksideForestOne,
 		...oakRise,
+		...zephyrOneBed,
+		...zephyrTwoBed,
+		...zephyrThreeBed,
 	];
 
 	return allProperties.map((property) => ({
@@ -165,6 +174,9 @@ export default async function PropertyPage({
 		...amet,
 		...brooksideForestOne,
 		...oakRise,
+		...zephyrOneBed,
+		...zephyrTwoBed,
+		...zephyrThreeBed,
 	];
 
 	const property = allProperties.find((item) => item.id === id);

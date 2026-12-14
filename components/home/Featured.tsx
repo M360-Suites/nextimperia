@@ -121,14 +121,14 @@ const Featured = () => {
 			{/* Cards Section */}
 			<motion.div
 				variants={containerVariants}
-				className='mt-8 sm:mt-12 flex flex-col lg:flex-row gap-6 lg:gap-10 justify-center items-center lg:items-start'
+				className='mt-8 sm:mt-12 flex flex-col items-center gap-6 lg:grid lg:grid-cols-2 lg:gap-10 lg:justify-items-center lg:items-start'
 			>
 				{featured.map((feat, index) => (
 					<motion.div
 						key={index}
 						variants={cardVariants}
 						whileHover='hover'
-						className='flex flex-col w-full max-w-sm sm:max-w-md lg:w-[600px] lg:max-w-none h-auto lg:h-[500px] bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden'
+						className='flex flex-col w-full max-w-sm sm:max-w-md lg:w-full lg:max-w-[600px] h-auto lg:h-[500px] bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden'
 					>
 						{/* Image Container */}
 						<motion.div

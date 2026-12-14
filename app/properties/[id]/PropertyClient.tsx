@@ -16,6 +16,9 @@ import {
 	amet,
 	brooksideForestOne,
 	oakRise,
+	zephyrOneBed,
+	zephyrTwoBed,
+	zephyrThreeBed,
 } from "@/utils/listings";
 import { WALink } from "@/utils/data";
 
@@ -44,6 +47,9 @@ const PropertyClient: React.FC<PropertyClientProps> = ({ id }) => {
 			...amet,
 			...brooksideForestOne,
 			...oakRise,
+		...zephyrOneBed,
+		...zephyrTwoBed,
+		...zephyrThreeBed,
 		];
 
 		const found = allProperties.find((item) => item.id === id);
@@ -177,7 +183,7 @@ const PropertyClient: React.FC<PropertyClientProps> = ({ id }) => {
 						<h2 className='text-xl font-semibold mb-3'>
 							Description
 						</h2>
-						<p className='text-lg text-gray-700 leading-relaxed'>
+						<p className='text-lg text-gray-700 leading-relaxed whitespace-pre-line'>
 							{property.desc}
 						</p>
 					</div>

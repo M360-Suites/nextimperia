@@ -15,10 +15,13 @@ import {
 	aria,
 	brooksideForestOne,
 	oakRise,
+	zephyrOneBed,
+	zephyrTwoBed,
+	zephyrThreeBed,
 } from "@/utils/listings";
 
 const PropsNav = () => {
-	const [activeProperty, setActiveProperty] = useState("bf1");
+	const [activeProperty, setActiveProperty] = useState("zephyr");
 
 	// Combine listings by property type
 	const emeraldListings = [...emeraldOneBed, ...emeraldTwoBed];
@@ -30,6 +33,13 @@ const PropsNav = () => {
 	];
 
 	const propertyInfo = {
+		zephyr: {
+			title: "Zephyr Westlands",
+			description:
+				"A city-resort community of two 32-storey towers opposite PrideInn Westlands, with three pools at three heights, a Sky Executive Lounge and a rooftop club. 1, 2 and 3 bedroom residences, presale now open.",
+			listings: [...zephyrOneBed, ...zephyrTwoBed, ...zephyrThreeBed],
+			color: "sky",
+		},
 		bf1: {
 			title: "Forest One Residency",
 			description:
@@ -74,11 +84,23 @@ const PropsNav = () => {
 		},
 	};
 
+	const projectTabs = [
+		{ key: "zephyr", label: "Zephyr" },
+		{ key: "bf1", label: "Forest One (F.O.R)" },
+		{ key: "b1", label: "Oak Rise" },
+		{ key: "oak", label: "Oak West" },
+		{ key: "emerald", label: "Emerald" },
+		{ key: "aria", label: "Aria Park" },
+		{ key: "ame", label: "Amethyst" },
+	];
+
 	const currentProperty =
 		propertyInfo[activeProperty as keyof typeof propertyInfo];
 
 	const getPropertyDisplayName = (propertyType: any) => {
 		switch (propertyType) {
+			case "zephyr":
+				return "Zephyr";
 			case "bf1":
 				return "Forest One (F.O.R)";
 			case "oak":
@@ -101,6 +123,8 @@ const PropsNav = () => {
 		type = "bg",
 	) => {
 		switch (propertyType) {
+			case "zephyr":
+				return type === "bg" ? "bg-sky-600" : "text-sky-700";
 			case "bf1":
 				return type === "bg" ? "bg-teal-500" : "text-teal-600";
 			case "oak":
@@ -120,6 +144,8 @@ const PropsNav = () => {
 
 	const getGradientClasses = (propertyType: any) => {
 		switch (propertyType) {
+			case "zephyr":
+				return "from-sky-600 to-blue-700";
 			case "bf1":
 				return "from-teal-500 to-teal-600";
 			case "oak":
@@ -139,81 +165,33 @@ const PropsNav = () => {
 
 	return (
 		<div className='z-10 relative flex flex-col p-4 sm:p-6 md:p-8 lg:p-10 sm:px-6 md:px-12 lg:px-24 xl:px-48'>
-			{/* Centralized Toggle - Above Header */}
+			{/* Project tabs: wrap into chips on small screens, single row on desktop */}
 			<div className='flex justify-center mb-6 sm:mb-8'>
-				<div className='bg-gray-100 p-1 rounded-lg inline-flex w-full max-w-5xl overflow-x-auto'>
-					<button
-						type='button'
-						onClick={() => setActiveProperty("bf1")}
-						className={`flex-1 min-w-[100px] px-3 sm:px-4 py-3 sm:py-4 rounded-md text-xs sm:text-sm lg:text-base font-medium transition-all duration-300 cursor-pointer touch-manipulation whitespace-nowrap ${
-							activeProperty === "bf1"
-								? "bg-gray-900 text-white shadow-md"
-								: "text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-200"
-						}`}
-						style={{ WebkitTapHighlightColor: "transparent" }}
-					>
-						Forest One (F.O.R)
-					</button>
-					<button
-						type='button'
-						onClick={() => setActiveProperty("b1")}
-						className={`flex-1 min-w-[100px] px-3 sm:px-4 py-3 sm:py-4 rounded-md text-xs sm:text-sm lg:text-base font-medium transition-all duration-300 cursor-pointer touch-manipulation whitespace-nowrap ${
-							activeProperty === "b1"
-								? "bg-gray-900 text-white shadow-md"
-								: "text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-200"
-						}`}
-						style={{ WebkitTapHighlightColor: "transparent" }}
-					>
-						Oak Rise
-					</button>
-					<button
-						type='button'
-						onClick={() => setActiveProperty("oak")}
-						className={`flex-1 min-w-[100px] px-3 sm:px-4 py-3 sm:py-4 rounded-md text-xs sm:text-sm lg:text-base font-medium transition-all duration-300 cursor-pointer touch-manipulation whitespace-nowrap ${
-							activeProperty === "oak"
-								? "bg-gray-900 text-white shadow-md"
-								: "text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-200"
-						}`}
-						style={{ WebkitTapHighlightColor: "transparent" }}
-					>
-						Oak West
-					</button>
-					<button
-						type='button'
-						onClick={() => setActiveProperty("emerald")}
-						className={`flex-1 min-w-[100px] px-3 sm:px-4 py-3 sm:py-4 rounded-md text-xs sm:text-sm lg:text-base font-medium transition-all duration-300 cursor-pointer touch-manipulation whitespace-nowrap ${
-							activeProperty === "emerald"
-								? "bg-gray-900 text-white shadow-md"
-								: "text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-200"
-						}`}
-						style={{ WebkitTapHighlightColor: "transparent" }}
-					>
-						Emerald
-					</button>
-					<button
-						type='button'
-						onClick={() => setActiveProperty("aria")}
-						className={`flex-1 min-w-[100px] px-3 sm:px-4 py-3 sm:py-4 rounded-md text-xs sm:text-sm lg:text-base font-medium transition-all duration-300 cursor-pointer touch-manipulation whitespace-nowrap ${
-							activeProperty === "aria"
-								? "bg-gray-900 text-white shadow-md"
-								: "text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-200"
-						}`}
-						style={{ WebkitTapHighlightColor: "transparent" }}
-					>
-						Aria Park
-					</button>
-					<button
-						type='button'
-						onClick={() => setActiveProperty("ame")}
-						className={`flex-1 min-w-[100px] px-3 sm:px-4 py-3 sm:py-4 rounded-md text-xs sm:text-sm lg:text-base font-medium transition-all duration-300 cursor-pointer touch-manipulation whitespace-nowrap ${
-							activeProperty === "ame"
-								? "bg-gray-900 text-white shadow-md"
-								: "text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-200"
-						}`}
-						style={{ WebkitTapHighlightColor: "transparent" }}
-					>
-						Amethyst
-					</button>
+				<div
+					role='tablist'
+					aria-label='Projects'
+					className='flex flex-wrap justify-center gap-2 w-full max-w-5xl lg:flex-nowrap lg:gap-1 lg:bg-gray-100 lg:p-1 lg:rounded-lg'
+				>
+					{projectTabs.map((tab) => {
+						const active = activeProperty === tab.key;
+						return (
+							<button
+								key={tab.key}
+								type='button'
+								role='tab'
+								aria-selected={active}
+								onClick={() => setActiveProperty(tab.key)}
+								className={`px-4 py-2.5 rounded-full border text-sm font-medium whitespace-nowrap transition-all duration-300 cursor-pointer touch-manipulation lg:flex-1 lg:rounded-md lg:border-0 lg:py-4 lg:text-base ${
+									active
+										? "bg-gray-900 border-gray-900 text-white shadow-md"
+										: "bg-white border-gray-200 text-gray-600 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-200 lg:bg-transparent"
+								}`}
+								style={{ WebkitTapHighlightColor: "transparent" }}
+							>
+								{tab.label}
+							</button>
+						);
+					})}
 				</div>
 			</div>
 

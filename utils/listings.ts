@@ -80,8 +80,46 @@ import {
 	orn6,
 	fn1, fn2, fn3, fn4, fn5, fn6, fn7, fn8, fn9, fn10, fn11, fn12, fn13, fn14, fn15, fn16, fn17, fn18, fn19, fn20, fn21, fn22,
 } from "../assets";
+import {
+	z1bedBedroom,
+	z1bedCreative,
+	z1bedKitchen,
+	z1bedLiving,
+	z2bedBedroom,
+	z2bedCreative,
+	z2bedKitchen,
+	z2bedLiving,
+	zCourtyard1,
+	zCourtyard2,
+	zCoworking,
+	zFacadeNight,
+	zFacadeUp,
+	zFacade1,
+	zFacade7,
+	zFacade9,
+	zGames,
+	zLightTherapy,
+	zLounge,
+	zPlan1bed,
+	zPlan2bedDeluxe,
+	zPlan2bedExecutive,
+	zPlan2bedPremium,
+	zPlan3bed,
+	zPool,
+	zSauna,
+	zSpaSteam,
+	zSpaWide,
+	zSpa,
+	zStudio,
+} from "../assets/zephyr";
 
 export const featured = [
+	{
+		img: zFacade1,
+		title: "ZEPHYR WESTLANDS",
+		desc: "Presale now open: a vertical resort with three pools at three heights",
+		location: "Westlands, Nairobi",
+	},
 	{
 		img: bf1,
 		title: "Forest One Residency",
@@ -514,6 +552,118 @@ Secure your unit with a 20% deposit.`,
 				size: "113 SQM",
 				price: "14.8M KSH ($115,000)",
 				desc: "Premium 2 bedroom with en-suite bathrooms",
+			},
+		],
+	},
+];
+
+const zephyrDesc = `Zephyr is a city-resort community just off Westlands Road, directly opposite PrideInn Hotel Westlands and its sister development, Emerald Springs. Two 32-storey towers on 1.28 acres bring resort-style living to the heart of Nairobi's business, dining and nightlife district, within walking distance of offices, malls and restaurants.
+
+The Vertical Resort: three pools at three heights. An Azure resort pool with cabanas and a poolside bar on the Level 5 podium, a Floating Pool beside the Sky Executive Lounge on Level 24, and the Sky Mirror infinity pool on the rooftop.
+
+Amenities:
+✅ Sky Executive Lounge (Level 24)
+✅ Rooftop fire-pit bar, clubhouse & golf putting green
+✅ Spa & wellness, red and blue light therapy room
+✅ Gym & yoga studio
+✅ Co-working space & boardroom
+✅ Private cinema & games lounge
+✅ On-site restaurant, book lounge & café
+✅ Kids' play room
+✅ Sunken Sanctuary garden courtyard
+✅ Retail at street level
+
+Presale offer: pay 30% or 50% on signing with the balance in quarterly instalments during construction, or pay in full for the deepest discount.`;
+
+const zephyrHighlights = [
+	"Three pools at three heights",
+	"Sky Executive Lounge on Level 24",
+	"Rooftop club with fire-pit bar",
+	"Spa, gym & yoga studio",
+	"Co-working space & boardroom",
+	"Fitted wardrobes & quartz worktops",
+	"24/7 security with CCTV & access control",
+	"Standby generator & water storage",
+];
+
+const zephyrExteriors = [zFacade1, zPool, zFacadeNight, zCourtyard1, zCourtyard2, zFacade7, zFacade9, zFacadeUp];
+const zephyrAmenities = [zSpa, zSpaWide, zSpaSteam, zSauna, zLightTherapy, zLounge, zCoworking, zGames, zStudio];
+
+export const zephyrOneBed = [
+	{
+		id: "zephyr-1-bedroom",
+		title: "1 BEDROOM APARTMENT",
+		mainImg: z1bedLiving,
+		photos: [z1bedLiving, z1bedKitchen, z1bedBedroom, z1bedCreative, zPlan1bed, ...zephyrExteriors, ...zephyrAmenities],
+		desc: zephyrDesc,
+		location: "Westlands, Nairobi, Kenya",
+		avgPrice: "From 7.79M KSH ($60,000)",
+		highlights: zephyrHighlights,
+		ApartmentOptions: [
+			{
+				type: "Classic One Bed",
+				floor: "6th-32nd Floor",
+				size: "63 SQM",
+				price: "From 7,790,000 KSH paid in full (list 9,600,000 KSH)",
+				desc: "1 bedroom, 1 bathroom, open-plan kitchen and balcony",
+			},
+		],
+	},
+];
+
+export const zephyrTwoBed = [
+	{
+		id: "zephyr-2-bedroom",
+		title: "2 BEDROOM APARTMENT",
+		mainImg: z2bedLiving,
+		photos: [z2bedLiving, z2bedKitchen, z2bedBedroom, z2bedCreative, zPlan2bedPremium, zPlan2bedDeluxe, zPlan2bedExecutive, ...zephyrExteriors, ...zephyrAmenities],
+		desc: zephyrDesc,
+		location: "Westlands, Nairobi, Kenya",
+		avgPrice: "From 11.66M KSH ($90,000)",
+		highlights: zephyrHighlights,
+		ApartmentOptions: [
+			{
+				type: "Premium Two Bed",
+				floor: "5th-32nd Floor",
+				size: "93 SQM",
+				price: "From 11,660,000 KSH paid in full (list 14,200,000 KSH)",
+				desc: "2 bedrooms, 2 bathrooms",
+			},
+			{
+				type: "Deluxe Two Bed",
+				floor: "5th-32nd Floor",
+				size: "105 SQM",
+				price: "From 13,080,000 KSH paid in full (list 16,200,000 KSH)",
+				desc: "2 bedrooms, both en-suite",
+			},
+			{
+				type: "Executive Two Bed",
+				floor: "5th-32nd Floor",
+				size: "116 SQM",
+				price: "From 14,050,000 KSH paid in full (list 17,600,000 KSH)",
+				desc: "2 bedrooms, both en-suite",
+			},
+		],
+	},
+];
+
+export const zephyrThreeBed = [
+	{
+		id: "zephyr-3-bedroom",
+		title: "3 BEDROOM APARTMENT",
+		mainImg: zFacadeNight,
+		photos: [zFacadeNight, zPlan3bed, z2bedLiving, z2bedKitchen, z2bedBedroom, ...zephyrExteriors, ...zephyrAmenities],
+		desc: zephyrDesc,
+		location: "Westlands, Nairobi, Kenya",
+		avgPrice: "From 20.09M KSH ($155,000)",
+		highlights: zephyrHighlights,
+		ApartmentOptions: [
+			{
+				type: "Signature Three Bed",
+				floor: "32nd Floor",
+				size: "146 SQM",
+				price: "From 20,090,000 KSH paid in full (list 25,200,000 KSH)",
+				desc: "3 bedrooms, 3 bathrooms, top-floor residence",
 			},
 		],
 	},
