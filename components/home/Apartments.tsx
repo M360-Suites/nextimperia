@@ -9,12 +9,30 @@ import {
 	aria,
 	oakRise,
 	amet,
+	zephyrOneBed,
+	zephyrTwoBed,
+	zephyrThreeBed,
 } from "@/utils/listings";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
 const Apartments = () => {
 	const featuredApartments = [
+		{
+			data: zephyrOneBed[0],
+			badge: "Zephyr",
+			badgeColor: "bg-sky-600",
+		},
+		{
+			data: zephyrTwoBed[0],
+			badge: "Zephyr",
+			badgeColor: "bg-sky-600",
+		},
+		{
+			data: zephyrThreeBed[0],
+			badge: "Zephyr",
+			badgeColor: "bg-sky-600",
+		},
 		{
 			data: brooksideForestOne[0],
 			badge: "F.O.R",
